@@ -2,7 +2,7 @@ using namespace geode::prelude;
 
 static auto platformAddress(decltype(0) a, decltype(0) b, decltype(0) c, decltype(0) d, decltype(0) e, decltype(0) f) {
     auto o = geode::base::get();
-    #ifdef GEODE_IS_INTEL 
+    #ifdef GEODE_IS_INTEL_MAC 
         return reinterpret_cast<decltype([]{}())*>(o + b);
     #elifdef GEODE_IS_ARM_MAC 
         return reinterpret_cast<decltype([]{}())*>(o + c);
