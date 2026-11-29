@@ -1,0 +1,29 @@
+{
+	"geode": "6.0.0-beta.1",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "nwo5.type-system-is-scary",
+	"name": "Clickable Song Usage",
+	"version": "v1.0.0",
+	"developer": "nwo5",
+	"description": "song usage buttons are clickable now",
+	"dependencies": {
+		"geode.node-ids": ">=v1.24.0-beta.1"
+	},
+	"links": {
+		"source": "https://github.com/Nwo5-trg/Clickable-Song-Usage",
+		"community": "https://discord.gg/AeFeYWGUxZ"
+	},
+	"tags": ["offline", "enhancement"],
+	"settings": {
+		"enabled": {
+			"type": "bool",
+			"name": "Enabled",
+			"default": true
+		}
+	}
+}
