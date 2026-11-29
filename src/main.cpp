@@ -161,6 +161,7 @@ static decltype([]{}()) SongUsagePopup_songUsageFinished(decltype(geode::createQ
 }
 
 $execute {
+    log::error("{}", SONGUSAGEFINISHED_ADDRESS);
     (decltype([]{}()))getMod()->hook(
         SONGUSAGEFINISHED_ADDRESS,
         SongUsagePopup_songUsageFinished, "SongUsagePopup::songUsageFinished"
