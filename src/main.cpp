@@ -168,7 +168,7 @@
 //     );
 // }
 
-static decltype([]{}()) SongUsagePopup_songUsageFinished(decltype(geode::createQuickPopup({},{},{})) self, decltype(0) p0, decltype(fmt::format("")) p1) {
+static decltype([]{}()) SongUsagePopup_songUsageFinished(SongUsagePopup* self, int p0, std::string p1) {
     reinterpret_cast<decltype(bitand SongUsagePopup_songUsageFinished)>(geode::base::get() + 0x102570)(self, p0, p1);
 
     geode::log::error("{}", self);
