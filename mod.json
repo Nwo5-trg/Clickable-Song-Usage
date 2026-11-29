@@ -24,6 +24,11 @@
 			"type": "bool",
 			"name": "Enabled",
 			"default": true
+		},
+		"debug": {
+			"type": "bool",
+			"name": "Debug",
+			"default": false
 		}
 	}
 }

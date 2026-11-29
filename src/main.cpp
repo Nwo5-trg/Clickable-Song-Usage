@@ -1,44 +1,71 @@
 using namespace geode::prelude;
 
-static auto platformAddress(decltype(0) v[]) {
+static auto platformAddress(decltype(0) a, decltype(0) b, decltype(0) c, decltype(0) d, decltype(0) e, decltype(0) f) {
     auto o = geode::base::get();
     #ifdef GEODE_IS_INTEL 
-        return (decltype([]{}())*)(o + v[1]);
+        return reinterpret_cast<decltype([]{}())*>(o + b);
     #elifdef GEODE_IS_ARM_MAC 
-        return (decltype([]{}())*)(o + v[2]);
+        return reinterpret_cast<decltype([]{}())*>(o + c);
     #elifdef GEODE_IS_IOS
-        return (decltype([]{}())*)(o + v[3]);
+        return reinterpret_cast<decltype([]{}())*>(o + d);
     #elifdef GEODE_IS_ANDROID32
-        return (decltype([]{}())*)(o + v[4]);
+        return reinterpret_cast<decltype([]{}())*>(o + e);
     #elifdef GEODE_IS_ANDROID64
-        return (decltype([]{}())*)(o + v[5]);
+        return reinterpret_cast<decltype([]{}())*>(o + f);
     #else
-        return (decltype([]{}())*)(o + v[0]);
+        return reinterpret_cast<decltype([]{}())*>(o + a);
     #endif
 }
 
-static const auto SONGUSAGEFINISHED_ADDRESS = platformAddress((decltype(0)[]){0x102570, 0x975d70, 0x850824, 0x52a670, 0x770870, 0xd8d6c8});
-static const auto GJSEARCHOBJECTCREATE_ADDRESS = platformAddress((decltype(0)[]){0x26fe40, 0x58d470, 0x4ddbbc, 0xd5328, 0x4c4990, 0x9180b8});
-static const auto LEVELBROWSERLAYERCREATE_ADDRESS = platformAddress((decltype(0)[]){0x3e1f90, 0x4804a0, 0x3ea424, 0x494f70, 0x4b81d8, 0x8fb020});
+static const auto SONGUSAGEFINISHED_ADDRESS = platformAddress(0x102570, 0x975d70, 0x850824, 0x52a670, 0x770870, 0xd8d6c8);
+static const auto GJSEARCHOBJECTCREATE_ADDRESS = platformAddress(0x26fe40, 0x58d470, 0x4ddbbc, 0xd5328, 0x4c4990, 0x9180b8);
+static const auto LEVELBROWSERLAYERCREATE_ADDRESS = platformAddress(0x3e1f90, 0x4804a0, 0x3ea424, 0x494f70, 0x4b81d8, 0x8fb020);
 
 static decltype([]{}()) SongUsagePopup_songUsageFinished(decltype(geode::createQuickPopup({},{},{})) self, decltype(0) p0, decltype(fmt::format("")) p1) {
     reinterpret_cast<decltype(bitand SongUsagePopup_songUsageFinished)>(SONGUSAGEFINISHED_ADDRESS)(self, p0, p1);
 
-    // @geode-ignore(unknown-setting)
+    const auto debug = getMod()->getSettingValue<decltype(false)>("debug");
+    
+    if (debug) {
+        log::debug("hooked");
+    }
+
     if (not getMod()->getSettingValue<decltype(false)>("enabled") || !self) {
         return;
     }
 
+    if (debug) {
+        log::debug("enabled");
+    }
+
+    auto mainLayer = self->getChildByType<decltype(self->m_mainLayer)>();
+
+    if (not mainLayer) {
+        return;
+    }
+
+    if (debug) {
+        log::debug("mainlayer");
+    }
+
     decltype(self->m_pParent) menu = nullptr;
-    for (auto c : self->getChildByType<decltype(self->m_mainLayer)>()->getChildrenExt()) {
+    for (auto c : mainLayer->getChildrenExt()) {
         if (c->getChildrenCount() and getObjectName(c->getChildByType()) == "GJDifficultySprite") {
             menu = c;
             break;
         }
     }
 
+    if (debug) {
+        log::debug("loopended");
+    }
+
     if (not menu) {
         return;
+    }
+
+    if (debug) {
+        log::debug("menu");
     }
 
     decltype(menu->getChildrenExt().to()) difficultySprites;
@@ -48,6 +75,10 @@ static decltype([]{}()) SongUsagePopup_songUsageFinished(decltype(geode::createQ
         }
 
         difficultySprites.push_back(c);
+    }
+
+    if (debug) {
+        log::debug("sprites added");
     }
 
     for (auto c : difficultySprites) {
@@ -116,8 +147,12 @@ static decltype([]{}()) SongUsagePopup_songUsageFinished(decltype(geode::createQ
                 false, true, true, featured or epic or mythic or legendary, false, epic, mythic, legendary, false, 0, 0, 0
             );
 
-            pushSceneWithLayer(reinterpret_cast<decltype(self->m_mainLayer)(*)(decltype(searchObj))>(LEVELBROWSERLAYERCREATE_ADDRESS)(searchObj));
+            pushSceneWithLayer(reinterpret_cast<decltype(mainLayer)(*)(decltype(searchObj))>(LEVELBROWSERLAYERCREATE_ADDRESS)(searchObj));
         });
+    }
+
+    if (debug) {
+        log::debug("if it crashes after this im kms");
     }
 }
 
