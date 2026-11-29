@@ -22,12 +22,16 @@ static const auto GJSEARCHOBJECTCREATE_ADDRESS = platformAddress(0x26fe40, 0x58d
 static const auto LEVELBROWSERLAYERCREATE_ADDRESS = platformAddress(0x3e1f90, 0x4804a0, 0x3ea424, 0x494f70, 0x4b81d8 - 0x10000, 0x8fb020 - 0x100000);
 
 static decltype([]{}()) SongUsagePopup_songUsageFinished(decltype(geode::createQuickPopup({},{},{})) self, decltype(0) p0, decltype(fmt::format("")) p1) {
-    reinterpret_cast<decltype(bitand SongUsagePopup_songUsageFinished)>(SONGUSAGEFINISHED_ADDRESS)(self, p0, p1);
-
     const auto debug = getMod()->getSettingValue<decltype(false)>("debug");
+
+    if (debug) {
+        log::debug("{}", self);
+    }
+
+    reinterpret_cast<decltype(bitand SongUsagePopup_songUsageFinished)>(SONGUSAGEFINISHED_ADDRESS)(self, p0, p1);
     
     if (debug) {
-        log::debug("hooked");
+        log::debug("hooked {}", self);
     }
 
     if (not getMod()->getSettingValue<decltype(false)>("enabled") || !self) {
