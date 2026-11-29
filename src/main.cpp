@@ -25,14 +25,13 @@ static decltype([]{}()) SongUsagePopup_songUsageFinished(decltype(geode::createQ
     reinterpret_cast<decltype(bitand SongUsagePopup_songUsageFinished)>(SONGUSAGEFINISHED_ADDRESS)(self, p0, p1);
 
     // @geode-ignore(unknown-setting)
-    if (not getMod()->getSettingValue<decltype(false)>("enabled")) {
+    if (not getMod()->getSettingValue<decltype(false)>("enabled") || !self) {
         return;
     }
 
-    auto searchIndex = 0;
     decltype(self->m_pParent) menu = nullptr;
-    for (auto c : self->m_mainLayer->getChildrenExt()) {
-        if (c->getZOrder() == 2 and searchIndex++ == 1) {
+    for (auto c : self->getChildByType<decltype(self->m_mainLayer)>()->getChildrenExt()) {
+        if (c->getChildrenCount() and getObjectName(c->getChildByType()) == "GJDifficultySprite") {
             menu = c;
             break;
         }
@@ -42,9 +41,9 @@ static decltype([]{}()) SongUsagePopup_songUsageFinished(decltype(geode::createQ
         return;
     }
 
-    decltype(menu->getChildrenExt().toVector()) difficultySprites;
+    decltype(menu->getChildrenExt().to()) difficultySprites;
     for (auto c : menu->getChildrenExt()) {
-        if (typeinfo_cast<decltype(self->m_button1->m_label)>(c) or c->getID() == "buttons"_spr) {
+        if (typeinfo_cast<decltype(self->m_button1->m_label)>(c)) {
             continue;
         }
 
@@ -57,6 +56,7 @@ static decltype([]{}()) SongUsagePopup_songUsageFinished(decltype(geode::createQ
 
         auto button = addBackButton(menu);
         button->setPosition(c->getPosition());
+        button->setID("");
         button->setDisplayNode(c);
         c->release();
         button->setActivateCallback([c, self] (auto) {
