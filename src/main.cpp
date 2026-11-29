@@ -17,9 +17,9 @@ static auto platformAddress(decltype(0) a, decltype(0) b, decltype(0) c, decltyp
     #endif
 }
 
-static const auto SONGUSAGEFINISHED_ADDRESS = platformAddress(0x102570, 0x975d70, 0x850824, 0x52a670, 0x770870, 0xd8d6c8);
-static const auto GJSEARCHOBJECTCREATE_ADDRESS = platformAddress(0x26fe40, 0x58d470, 0x4ddbbc, 0xd5328, 0x4c4990, 0x9180b8);
-static const auto LEVELBROWSERLAYERCREATE_ADDRESS = platformAddress(0x3e1f90, 0x4804a0, 0x3ea424, 0x494f70, 0x4b81d8, 0x8fb020);
+static const auto SONGUSAGEFINISHED_ADDRESS = platformAddress(0x102570, 0x975d70, 0x850824, 0x52a670, 0x770870 - 0x10000, 0xd8d6c8 - 0x100000);
+static const auto GJSEARCHOBJECTCREATE_ADDRESS = platformAddress(0x26fe40, 0x58d470, 0x4ddbbc, 0xd5328, 0x4c4990 - 0x10000, 0x9180b8 - 0x100000);
+static const auto LEVELBROWSERLAYERCREATE_ADDRESS = platformAddress(0x3e1f90, 0x4804a0, 0x3ea424, 0x494f70, 0x4b81d8 - 0x10000, 0x8fb020 - 0x100000);
 
 static decltype([]{}()) SongUsagePopup_songUsageFinished(decltype(geode::createQuickPopup({},{},{})) self, decltype(0) p0, decltype(fmt::format("")) p1) {
     reinterpret_cast<decltype(bitand SongUsagePopup_songUsageFinished)>(SONGUSAGEFINISHED_ADDRESS)(self, p0, p1);
