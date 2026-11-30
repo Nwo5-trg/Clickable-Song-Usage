@@ -24,7 +24,7 @@ static const auto LEVELBROWSERLAYERCREATE_ADDRESS = platformAddress(0x3e1f90, 0x
 static decltype([]{}()) GameLevelManager_handleIt(decltype(createDefaultLogo()) glm, decltype(false) p0, decltype(fmt::format("")) response, decltype(fmt::format("")) tag, decltype(0) type) {
     reinterpret_cast<decltype(bitand GameLevelManager_handleIt)>(GAMELEVELMANAGERHANDLEIT_ADDRESS)(glm, p0, response, tag, type);
 
-    if (response == "-1" or type == 0x6C) {
+    if (type not_eq 0x6C or response == "-1") {
         return;
     }
 
@@ -32,7 +32,9 @@ static decltype([]{}()) GameLevelManager_handleIt(decltype(createDefaultLogo()) 
     auto scene = decltype([] (decltype(switchToScene(fla))_) { return *_;}(0))::get();
     auto self = scene->getChildByType<decltype(fla)>();
 
-    if (not getMod()->getSettingValue<decltype(false)>("enabled") || !self) {
+    log::error("{}", scene->getChildren());
+
+    if (not getMod()->getSettingValue<decltype(false)>("enabled") || not self) {
         return;
     }
 
